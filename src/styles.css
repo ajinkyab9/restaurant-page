@@ -1,3 +1,199 @@
+@import url("https://fonts.googleapis.com/css2?family=Glass+Antiqua&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
-    background-color: rebeccapurple;
+  margin: 0;
+  padding: 0;
+  background-color: #fcf8f8;
+  font-family: "Roboto", sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -50px;
+  left: -50px;
+  width: calc(100% + 100px);
+  height: calc(100% + 100px);
+  z-index: -1;
+
+  /* Your SVG Settings */
+  background-image: url("../img/milkshake-svgrepo-com.svg");
+  background-repeat: repeat;
+  /* background-size: 10vh; */
+  opacity: 0.3;
+
+  /* gausian blur */
+  filter: blur(4px);
+
+  /* Animation */
+  animation:
+    moveX 13s ease-in-out infinite alternate,
+    moveY 17s ease-in-out infinite alternate;
+}
+
+/* Diagonal Animation */
+@keyframes moveX {
+  from {
+    background-position-x: 0px;
+  }
+  to {
+    background-position-x: 150px;
+  }
+}
+
+@keyframes moveY {
+  from {
+    background-position-y: 0px;
+  }
+  to {
+    background-position-y: 200px;
+  }
+}
+
+.logoCont {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.logoCont > img {
+  height: 7.5rem;
+  width: 7.5rem;
+}
+
+.logoCont > p {
+  font-family: "Glass Antiqua", cursive;
+  font-size: 3.5rem;
+  color: rgb(127, 138, 147);
+  font-weight: 600;
+}
+
+.navMain {
+  padding: 2.5rem;
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cta {
+  position: relative;
+  margin: auto;
+  padding: 12px 18px;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.cta:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50px;
+  background: #d0bfe3;
+  width: 45px;
+  height: 45px;
+  transition: all 0.3s ease;
+}
+
+.cta span {
+  position: relative;
+  font-family: "Glass Antiqua", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #234567;
+}
+
+.cta svg {
+  position: relative;
+  top: 0;
+  margin-left: 10px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: #234567;
+  stroke-width: 2;
+  transform: translateX(-5px);
+  transition: all 0.3s ease;
+}
+
+.cta:hover:before {
+  width: 100%;
+  background: #d0bfe3;
+}
+
+.cta:hover svg {
+  transform: translateX(0);
+}
+
+.cta:active {
+  transform: scale(0.95);
+}
+
+.imgCont {
+  line-height: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.anchorImg {
+  width: 100%;
+  height: 50vh;
+  display: block;
+}
+
+.mainHomeContent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+}
+
+.mainText {
+  width: 30vw;
+  background-color: rgba(208, 191, 227, 0.4);
+  aspect-ratio: 1;
+  clip-path: shape(
+    from 82.92% 44.88%,
+    curve to 84.59% 55.73% with 87.72% 50%,
+    curve to 83.77% 70.86% with 81.47% 61.45%,
+    curve to 74.28% 75.94% with 86.07% 80.26%,
+    curve to 59.06% 76.81% with 62.48% 71.62%,
+    curve to 48.48% 90.6% with 55.64% 81.99%,
+    curve to 33.84% 95.09% with 41.32% 99.21%,
+    curve to 26.43% 80.34% with 26.35% 90.96%,
+    curve to 17.94% 67.25% with 26.51% 69.71%,
+    curve to 8.62% 57.39% with 9.38% 64.79%,
+    curve to 11.86% 43.79% with 7.86% 50%,
+    curve to 14.24% 28.11% with 15.86% 37.57%,
+    curve to 19.3% 13.51% with 12.63% 18.64%,
+    curve to 34.94% 11.95% with 25.97% 8.38%,
+    curve to 50.06% 15.21% with 43.92% 15.53%,
+    curve to 64.83% 12.12% with 56.19% 14.89%,
+    curve to 75.89% 17.8% with 73.47% 9.35%,
+    curve to 78.22% 33% with 78.31% 26.24%,
+    curve to 82.92% 44.88% with 78.13% 39.76%
+  );
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 7.5rem;
+  text-align: center;
+  font-family: "Roboto", sans-serif;
 }
